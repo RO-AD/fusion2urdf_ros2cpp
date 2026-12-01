@@ -9,10 +9,10 @@ import adsk
 import adsk.core
 import adsk.fusion
 import os.path
+import shutil
 import re
 from xml.etree import ElementTree
 from xml.dom import minidom
-from distutils.dir_util import copy_tree
 import fileinput
 import sys
 
@@ -183,7 +183,7 @@ def create_package(package_name, save_dir, package_dir):
     except:
         pass
 
-    copy_tree(package_dir, save_dir)
+    shutil.copytree(package_dir, save_dir, dirs_exist_ok=True)
 
 
 def update_package_xml(save_dir, package_name):
